@@ -24,7 +24,7 @@ function WatchlistPage() {
     setError('');
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/watchlist', {
+      const response = await fetch('http://localhost:8000/api/watchlist', {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
@@ -45,7 +45,7 @@ function WatchlistPage() {
     setRemoving(stockId);
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://localhost:5000/api/watchlist/${stockId}`, {
+      const response = await fetch(`http://localhost:8000/api/watchlist/${stockId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -65,7 +65,7 @@ function WatchlistPage() {
     if (!window.confirm('Are you sure you want to clear your entire watchlist?')) return;
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/watchlist', {
+      const response = await fetch('http://localhost:8000/api/watchlist', {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });

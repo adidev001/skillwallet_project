@@ -26,7 +26,7 @@ function AdminPanelPage() {
     setError('');
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/admin/stats', {
+      const response = await fetch('http://localhost:8000/api/admin/stats', {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
@@ -48,7 +48,7 @@ function AdminPanelPage() {
     setError('');
     try {
       const token = localStorage.getItem('token');
-      let url = `http://localhost:5000/api/admin/users?page=${userPage}&limit=10`;
+      let url = `http://localhost:8000/api/admin/users?page=${userPage}&limit=10`;
       if (userSearch) url += `&search=${encodeURIComponent(userSearch)}`;
       const response = await fetch(url, {
         headers: { Authorization: `Bearer ${token}` },
@@ -71,7 +71,7 @@ function AdminPanelPage() {
   const updateUserRole = async (userId, newRole) => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://localhost:5000/api/admin/users/${userId}/role`, {
+      const response = await fetch(`http://localhost:8000/api/admin/users/${userId}/role`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

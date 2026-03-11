@@ -27,7 +27,7 @@ function TransactionHistoryPage() {
     setError('');
     try {
       const token = localStorage.getItem('token');
-      let url = `http://localhost:5000/api/transactions?page=${currentPage}&limit=${limit}`;
+      let url = `http://localhost:8000/api/transactions?page=${currentPage}&limit=${limit}`;
       if (filterType !== 'all') {
         url += `&type=${filterType}`;
       }
@@ -53,7 +53,7 @@ function TransactionHistoryPage() {
   const fetchStats = async () => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/transactions/stats', {
+      const response = await fetch('http://localhost:8000/api/transactions/stats', {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();

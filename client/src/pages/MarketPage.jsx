@@ -32,7 +32,7 @@ function MarketPage() {
   const fetchStocks = async () => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/stocks?limit=100', {
+      const response = await fetch('http://localhost:8000/api/stocks?limit=100', {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
@@ -50,7 +50,7 @@ function MarketPage() {
   const fetchSectors = async () => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/stocks/sectors', {
+      const response = await fetch('http://localhost:8000/api/stocks/sectors', {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
@@ -65,7 +65,7 @@ function MarketPage() {
   const fetchWatchlist = async () => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/watchlist', {
+      const response = await fetch('http://localhost:8000/api/watchlist', {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
@@ -99,7 +99,7 @@ function MarketPage() {
       const token = localStorage.getItem('token');
       const method = watchlist.includes(stockId) ? 'DELETE' : 'POST';
       
-      const response = await fetch(`http://localhost:5000/api/watchlist/${stockId}`, {
+      const response = await fetch(`http://localhost:8000/api/watchlist/${stockId}`, {
         method,
         headers: { Authorization: `Bearer ${token}` },
       });

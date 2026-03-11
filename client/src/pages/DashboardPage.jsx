@@ -24,7 +24,7 @@ function DashboardPage() {
       const token = localStorage.getItem('token');
       
       // Fetch portfolio
-      const portfolioRes = await fetch('http://localhost:5000/api/portfolio', {
+      const portfolioRes = await fetch('http://localhost:8000/api/portfolio', {
         headers: { Authorization: `Bearer ${token}` },
       });
       const portfolioData = await portfolioRes.json();
@@ -33,7 +33,7 @@ function DashboardPage() {
       }
 
       // Fetch recent transactions
-      const transRes = await fetch('http://localhost:5000/api/transactions?limit=5', {
+      const transRes = await fetch('http://localhost:8000/api/transactions?limit=5', {
         headers: { Authorization: `Bearer ${token}` },
       });
       const transData = await transRes.json();

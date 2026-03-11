@@ -19,7 +19,7 @@ function TradeModal({ stock, onClose, onSuccess }) {
   const fetchAvailableQuantity = async () => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/portfolio', {
+      const response = await fetch('http://localhost:8000/api/portfolio', {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
@@ -62,7 +62,7 @@ function TradeModal({ stock, onClose, onSuccess }) {
       const token = localStorage.getItem('token');
       const endpoint = tradeType === 'buy' ? '/api/trade/buy' : '/api/trade/sell';
 
-      const response = await fetch(`http://localhost:5000${endpoint}`, {
+      const response = await fetch(`http://localhost:8000${endpoint}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

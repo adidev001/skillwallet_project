@@ -3,7 +3,7 @@ import { toast } from 'react-toastify';
 
 // Create axios instance with default configuration
 const api = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000/api',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -163,7 +163,7 @@ export const adminAPI = {
 
 // Health check
 export const healthAPI = {
-  check: () => api.get('/health', { baseURL: process.env.REACT_APP_API_URL || 'http://localhost:5000' })
+  check: () => api.get('/health', { baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000' })
 };
 
 export default api;
